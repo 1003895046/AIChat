@@ -32,6 +32,31 @@ class ChatRequest(BaseModel):
     images: list[str] = Field(default_factory=list)
 
 
+class ImageAgentRequest(BaseModel):
+    prompt: str
+    size: str = "1024x1024"
+    quality: str = "high"
+    max_iterations: int = Field(default=2, ge=1, le=3)
+
+
+class ImageAgentEvaluation(BaseModel):
+    passed: bool
+    score: int
+    reason: str
+    missing_terms: list[str] = Field(default_factory=list)
+
+
+class ImageAgentResponse(BaseModel):
+    prompt: str
+    enhanced_prompt: str
+    final_prompt: str
+    image: str
+    model: str
+    iterations: int
+    evaluation: ImageAgentEvaluation
+    steps: list[str]
+
+
 class MessageItem(BaseModel):
     id: int
     role: str

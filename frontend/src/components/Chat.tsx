@@ -27,6 +27,7 @@ interface ToolEvent {
 interface ChatProps {
   token: string;
   onLogout: () => void;
+  onOpenImageAgent: () => void;
 }
 
 const MAX_IMAGE_COUNT = 4;
@@ -160,7 +161,7 @@ const MarkdownContent: React.FC<{ text: string }> = ({ text }) => {
   return <>{nodes.length ? nodes : <p>{text}</p>}</>;
 };
 
-const Chat: React.FC<ChatProps> = ({ token, onLogout }) => {
+const Chat: React.FC<ChatProps> = ({ token, onLogout, onOpenImageAgent }) => {
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [activeSessionId, setActiveSessionId] = useState<number | null>(null);
   const [messages, setMessages] = useState<Message[]>([welcomeMessage]);
@@ -454,6 +455,9 @@ const Chat: React.FC<ChatProps> = ({ token, onLogout }) => {
         <div className="chat-header">
           <h1>AI Chat Assistant</h1>
           <span className="location-status">{locationStatus}</span>
+          <button className="tool-switch-btn" onClick={onOpenImageAgent}>
+            图像生成
+          </button>
           <button className="logout-btn" onClick={onLogout}>
             退出登录
           </button>

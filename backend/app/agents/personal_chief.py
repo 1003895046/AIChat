@@ -11,6 +11,7 @@ try:
     from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
     from langchain_core.tools import tool
     from langchain_openai import ChatOpenAI
+    from langchain_google_genai import ChatGoogleGenerativeAI
 
     try:
         from langchain_tavily import TavilySearch
@@ -22,6 +23,7 @@ except ImportError:
     LANGCHAIN_AVAILABLE = False
     AIMessage = BaseMessage = HumanMessage = SystemMessage = None
     ChatOpenAI = None
+    ChatGoogleGenerativeAI = None
     TavilySearch = None
     create_agent = None
     tool = None
@@ -55,7 +57,7 @@ class PersonalChief:
 
     def _init_llm(self):
         try:
-            self.llm = ChatOpenAI(
+            self.llm = ChatGoogleGenerativeAI(
                 api_key=config.LLM_API_KEY,
                 base_url=config.llm_base_url,
                 model=config.LLM_MODEL,

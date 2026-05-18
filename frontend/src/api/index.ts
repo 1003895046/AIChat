@@ -8,6 +8,8 @@ import type {
   ChatSessionResponse,
   RegisterRequest,
   MessageListResponse,
+  ImageAgentRequest,
+  ImageAgentResponse,
 } from './types';
 
 export async function login(data: LoginRequest): Promise<LoginResponse> {
@@ -105,4 +107,17 @@ export async function deleteSession(token: string, sessionId: number): Promise<v
       Authorization: `Bearer ${token}`,
     },
   });
+}
+
+export async function generateAgentImage(
+  data: ImageAgentRequest,
+  token: string,
+): Promise<ImageAgentResponse> {
+  const response = await axiosInstance.post<ImageAgentResponse>('/image-agent/generate', data, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    timeout: 180000,
+  });
+  return response.data;
 }

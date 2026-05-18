@@ -61,3 +61,28 @@ export interface UserLocation {
   accuracy?: number;
   address?: string;
 }
+
+export interface ImageAgentRequest {
+  prompt: string;
+  size: string;
+  quality: string;
+  max_iterations: number;
+}
+
+export interface ImageAgentEvaluation {
+  passed: boolean;
+  score: number;
+  reason: string;
+  missing_terms: string[];
+}
+
+export interface ImageAgentResponse {
+  prompt: string;
+  enhanced_prompt: string;
+  final_prompt: string;
+  image: string;
+  model: string;
+  iterations: number;
+  evaluation: ImageAgentEvaluation;
+  steps: string[];
+}

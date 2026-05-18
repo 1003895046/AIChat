@@ -23,6 +23,7 @@ class Config:
     LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4.7")
     LLM_STREAM = os.getenv("LLM_STREAM", "true").lower() == "true"
     LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.7"))
+    IMAGE_MODEL = os.getenv("IMAGE_MODEL", "gpt-image-2")
     CHAT_HISTORY_LIMIT = int(os.getenv("CHAT_HISTORY_LIMIT", "20"))
     TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
     
