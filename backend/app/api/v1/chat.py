@@ -9,7 +9,7 @@ from app.models.schemas import (
     MessageListResponse,
     MessageItem,
 )
-from app.agents.personal_chief import personal_chief
+from app.agents.medical_multi_agent import medical_multi_agent
 from app.common.auth import get_current_user
 from app.common.config import config
 from app.common.database import (
@@ -90,11 +90,12 @@ async def chat_stream(request: ChatRequest, username: str = Depends(get_current_
         full_response = ""
         try:
             user_location = request.location.model_dump() if request.location else None
-            async for event in personal_chief.stream_events(
+            async for event in medical_multi_agent.stream_events(
                 prompt,
                 history,
                 user_location,
                 images,
+                session_id,
             ):
                 if event.get("type") == "text":
                     full_response += event.get("content", "")
